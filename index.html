@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Forge two champion loadouts and preview duels in Throne of Arcana."
+    />
+    <title>Throne of Arcana | Duel Forge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="arena-header">
+        <div class="brand-mark" aria-hidden="true">T</div>
+        <div>
+          <p class="eyebrow">DUEL FORGE / 1V1 LOADOUT</p>
+          <h1>Throne of Arcana</h1>
+        </div>
+        <div class="header-actions">
+          <a class="header-link" href="collection.html">
+            <span class="header-link-icon" aria-hidden="true"></span>
+            Arcana Archive
+          </a>
+          <a
+            class="download-link"
+            href="https://drive.google.com/file/d/1MVT8I1WIsui2GPJSX2TxnL7jRjKLhD_o/view?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download the Throne of Arcana Android app"
+          >
+            <span class="download-icon" aria-hidden="true"></span>
+            Download App
+          </a>
+        </div>
+      </header>
+
+      <section class="arena" aria-label="Throne of Arcana one-on-one duel forge">
+        <div class="ambient ambient-left"></div>
+        <div class="ambient ambient-right"></div>
+
+        <article class="combatant combatant-left" data-side="left">
+          <div class="player-heading">
+            <span class="player-number">01</span>
+            <div>
+              <p>LEFT CHALLENGER</p>
+              <h2 id="left-character-name">Knight</h2>
+            </div>
+          </div>
+
+          <div class="loadout">
+            <div
+              class="card-slot buff-slot"
+              data-side="left"
+              data-type="buff"
+            >
+              <div class="slot-meta">
+                <span>BOUND ARCANA</span>
+                <strong id="left-buff-name">Prowess</strong>
+              </div>
+              <button class="card-arrow previous" type="button" aria-label="Previous left-side buff">
+                ‹
+              </button>
+              <button class="card-frame" type="button" aria-label="Change left-side buff">
+                <img id="left-buff" alt="Left challenger buff" />
+                <span class="card-glint"></span>
+              </button>
+              <button class="card-arrow next" type="button" aria-label="Next left-side buff">
+                ›
+              </button>
+            </div>
+
+            <div
+              class="card-slot character-slot"
+              data-side="left"
+              data-type="character"
+            >
+              <button class="card-arrow previous" type="button" aria-label="Previous left challenger">
+                ‹
+              </button>
+              <button class="card-frame" type="button" aria-label="Change left challenger">
+                <img id="left-character" alt="Left challenger" />
+                <span class="card-glint"></span>
+              </button>
+              <button class="card-arrow next" type="button" aria-label="Next left challenger">
+                ›
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div class="versus" aria-hidden="true">
+          <span class="versus-line"></span>
+          <div class="versus-emblem">
+            <span>V</span>
+            <strong>S</strong>
+          </div>
+          <span class="versus-line"></span>
+        </div>
+
+        <article class="combatant combatant-right" data-side="right">
+          <div class="player-heading">
+            <span class="player-number">02</span>
+            <div>
+              <p>RIGHT CHALLENGER</p>
+              <h2 id="right-character-name">Vampire</h2>
+            </div>
+          </div>
+
+          <div class="loadout">
+            <div
+              class="card-slot buff-slot"
+              data-side="right"
+              data-type="buff"
+            >
+              <div class="slot-meta">
+                <span>BOUND ARCANA</span>
+                <strong id="right-buff-name">Awakening</strong>
+              </div>
+              <button class="card-arrow previous" type="button" aria-label="Previous right-side buff">
+                ‹
+              </button>
+              <button class="card-frame" type="button" aria-label="Change right-side buff">
+                <img id="right-buff" alt="Right challenger buff" />
+                <span class="card-glint"></span>
+              </button>
+              <button class="card-arrow next" type="button" aria-label="Next right-side buff">
+                ›
+              </button>
+            </div>
+
+            <div
+              class="card-slot character-slot"
+              data-side="right"
+              data-type="character"
+            >
+              <button class="card-arrow previous" type="button" aria-label="Previous right challenger">
+                ‹
+              </button>
+              <button class="card-frame" type="button" aria-label="Change right challenger">
+                <img id="right-character" alt="Right challenger" />
+                <span class="card-glint"></span>
+              </button>
+              <button class="card-arrow next" type="button" aria-label="Next right challenger">
+                ›
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="control-dock">
+        <div class="control-hint">
+          <span class="mouse-icon" aria-hidden="true"></span>
+          <p><strong>Quick swap</strong><br />Click a card or use the arrows</p>
+        </div>
+        <div class="dock-actions">
+          <button id="randomize" class="dock-button primary" type="button">
+            <span aria-hidden="true">✦</span>
+            Invoke Fate
+          </button>
+          <button id="swap-sides" class="dock-button" type="button">
+            <span aria-hidden="true">⇄</span>
+            Swap sides
+          </button>
+          <button id="reset-arena" class="dock-button subtle" type="button">
+            Reset
+          </button>
+        </div>
+        <p class="keyboard-hint">
+          Keyboard: <kbd>A</kbd><kbd>D</kbd> left · <kbd>J</kbd><kbd>L</kbd> right
+        </p>
+      </footer>
+    </main>
+
+    <div id="swap-toast" class="swap-toast" role="status" aria-live="polite"></div>
+    <script src="card-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
